@@ -1,10 +1,69 @@
+<div align="center">
+<pre>
+██████╗   ██████╗  ████████╗ ███████╗ ██╗ ██╗      ███████╗ ███████╗
+██╔══██╗ ██╔═══██╗ ╚══██╔══╝ ██╔════╝ ██║ ██║      ██╔════╝ ██╔════╝
+██║  ██║ ██║   ██║    ██║    █████╗   ██║ ██║      █████╗   ███████╗
+██║  ██║ ██║   ██║    ██║    ██╔══╝   ██║ ██║      ██╔══╝   ╚════██║
+██████╔╝ ╚██████╔╝    ██║    ██║      ██║ ███████╗ ███████╗ ███████║
+╚═════╝   ╚═════╝     ╚═╝    ╚═╝      ╚═╝ ╚══════╝ ╚══════╝ ╚══════╝
+</pre>
+</div>
+
+<p align="center">
+  <b>Bash</b> &middot; <b>Fish</b> &middot; <b>Neovim</b> &middot; <b>Vim</b> &middot; <b>Tmux</b> &middot; <b>Git</b>
+  <br>
+  <sub>One command installs the whole environment &mdash; no <code>sudo</code>, everything under <code>$HOME</code>.</sub>
+</p>
+
+<p align="center">
+  <img alt="Shell" src="https://img.shields.io/badge/shell-bash%20%7C%20fish-4EAA25?style=flat-square">
+  <img alt="Editor: Neovim" src="https://img.shields.io/badge/editor-Neovim%20%7C%20Vim-57A143?style=flat-square">
+  <img alt="Tmux" src="https://img.shields.io/badge/multiplexer-tmux-1BB91F?style=flat-square">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square">
+</p>
+
 # dotfiles
 
-Portable, opinionated shell and editor configurations that follow you from
-machine to machine. One command installs your whole environment — no `sudo`
-required.
+> *Portable, opinionated shell and editor configurations that follow you from machine to machine &mdash; symlinked into place by a selective installer that backs up whatever was there before.*
 
-## Why these dotfiles?
+## Table of Contents
+
+- [Description](#description)
+- [Why These Dotfiles?](#why-these-dotfiles)
+- [What's Inside](#whats-inside)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Manual Installation](#manual-installation)
+- [Keymaps (Quick Reference)](#keymaps-quick-reference)
+- [Terminal &amp; Extras](#terminal--extras)
+- [Machine-Specific Configuration](#machine-specific-configuration)
+- [Uninstall](#uninstall)
+- [Directory Layout](#directory-layout)
+- [Troubleshooting](#troubleshooting)
+- [Resources](#resources)
+- [AI Usage](#ai-usage)
+- [License](#license)
+
+## Description
+
+This repository is a complete, **portable development environment**: **Bash** and **Fish** shell configs, **Vim** and **Neovim** setups (lazy.nvim, Telescope, Treesitter, LSP, Harpoon), a **tmux** configuration that navigates transparently in and out of the editor, **Git** templates, and installer-managed CLI tools (**Lazygit**, **Lazydocker**). Nothing requires `sudo`: configs are **symlinked** from the clone into `$HOME`, tools land in `~/.local/bin`, and anything already in the way is **backed up**, never deleted. Machine-specific settings stay out of git in `~/.bashrc.local`.
+
+```mermaid
+flowchart TD
+    A["git clone ~/.dotfiles"] --> B["./install.sh<br/>(menu or CLI flags)"]
+    B --> C{"Components<br/>selected"}
+    C --> D["Shell<br/>.bashrc, fish, Git config"]
+    C --> E["Editors<br/>.vimrc, .config/nvim"]
+    C --> F["Tmux<br/>.tmux.conf"]
+    C --> G["Tools<br/>lazygit + lazydocker<br/>→ ~/.local/bin"]
+    D --> H["Symlinks into $HOME"]
+    E --> H
+    F --> H
+    H --> I["Existing files backed up to<br/>~/dotfiles_backup_&lt;timestamp&gt;/"]
+    I --> J["source ~/.bashrc · nvim<br/>(plugins auto-install)"]
+```
+
+## Why These Dotfiles?
 
 * **No sudo needed.** Everything lives under `$HOME`: symlinked configs,
   `$HOME/.local/bin` for standalone tools, and per-user plugin directories.
@@ -15,7 +74,7 @@ required.
 * **Portable.** Machine-specific junk (KDE state, shell history, DPI scaling)
   is intentionally left out. Per-machine tweaks go in `~/.bashrc.local`.
 
-## What's inside
+## What's Inside
 
 | Component | File(s) | Description |
 | --- | --- | --- |
@@ -45,7 +104,7 @@ The installer detects the OS and architecture automatically. Linux and macOS
 
 ```bash
 # 1. Clone the repository
-git clone --depth=1 <your-repo-url> ~/.dotfiles
+git clone --depth=1 https://github.com/agalvan-dc/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 
 # 2. Run the installer (interactive menu)
@@ -53,6 +112,13 @@ cd ~/.dotfiles
 
 # …or pick everything without asking
 ./install.sh --all
+```
+
+```console
+$ git clone --depth=1 https://github.com/agalvan-dc/dotfiles.git ~/.dotfiles
+$ cd ~/.dotfiles
+$ ./install.sh --shell --vim --tmux   # or ./install.sh for the menu
+$ source ~/.bashrc
 ```
 
 ### Interactive menu
@@ -102,7 +168,7 @@ The installer asks for your Git name and email once and generates
 `main` as the default branch and `diff3` as the merge conflict style, which
 is auto-upgraded to `zdiff3` when Git >= 2.35 is available).
 
-## Manual installation
+## Manual Installation
 
 If you prefer to skip the script, symlinking one or two files is enough:
 
@@ -116,7 +182,7 @@ ln -s "$PWD/.config/fish/config.fish" ~/.config/fish/config.fish
 
 Remember to back up anything already at those paths first.
 
-## Keymaps (quick reference)
+## Keymaps (Quick Reference)
 
 ### Common (bash/vim/neovim)
 
@@ -242,7 +308,7 @@ indentation scope automatically — no keys involved.
 * `<leader>m` — run `:Make` (uses your `makeprg`); results appear once ready
 * `:Dispatch` — run any command (e.g. `:Dispatch cmake ..`) in the background
 
-## Machine-specific configuration
+## Machine-Specific Configuration
 
 Portability means shared configs stay generic. Drop anything machine-specific
 into a file never tracked by git:
@@ -270,7 +336,7 @@ rm ~/.vimrc
 Tools installed to `~/.local/bin` (lazygit, lazydocker) are removed by deleting
 those two binaries.
 
-## Directory layout
+## Directory Layout
 
 ```
 .
@@ -316,6 +382,18 @@ those two binaries.
   terminal buffer as usual.
 * **A change didn't apply** — configs are symlinks to this repo, so edits are
   live. Reminder: `source ~/.bashrc` reloads the shell config.
+
+## Resources
+
+- [lazy.nvim](https://github.com/folke/lazy.nvim) — the Neovim plugin manager used by `.config/nvim`.
+- [Telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) — fuzzy finder behind the `<leader>f*` mappings.
+- [tmux](https://github.com/tmux/tmux/wiki) — terminal multiplexer; see `.tmux.conf` for the Vim-aware pane navigation.
+- [Fish shell](https://fishshell.com/docs/current/) — documentation for the Fish configuration.
+- [Lazygit](https://github.com/jesseduffield/lazygit) and [Lazydocker](https://github.com/jesseduffield/lazydocker) — the TUI tools the installer drops into `~/.local/bin`.
+
+## AI Usage
+
+AI was used to restructure this README (banner, table of contents and diagram) while keeping the documented behaviour of the installer and configurations unchanged.
 
 ## License
 
